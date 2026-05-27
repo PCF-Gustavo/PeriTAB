@@ -88,6 +88,6 @@ O projeto segue versionamento semântico:
 
 - Recomenda-se o uso do Microsoft Visual Studio
 - O desenvolvimento foi realizado em:
-	- Visual Studio 2022
+	- Visual Studio 2026
 
 ---
