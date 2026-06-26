@@ -11,6 +11,9 @@ using System.Windows.Forms;
 using System.Windows.Shapes;
 using Task = System.Threading.Tasks.Task;
 using Application = Microsoft.Office.Interop.Word.Application;
+using System.IO;
+using Path = System.IO.Path;
+using System.Linq.Expressions;
 
 namespace PeriTAB
 {
@@ -70,25 +73,25 @@ namespace PeriTAB
             Button Button = (Button)sender;
             Button.Invoke((Action)(() => Button.Enabled = false));
 
-            string msg_StatusBar = Button.Name + ": ";
-            bool success = true;
-
-            Application.ScreenUpdating = false;
-
-            Importa_todos_estilos();
-            string estilo_nome = Dicionario_Botao_e_Estilo[sender as Button];
-
-            Application.UndoRecord.StartCustomRecord("");
-            List<Paragraph> list_Paragraph = new List<Paragraph>();
-            foreach (Paragraph p in Application.Selection.Paragraphs)
+            try
             {
-                list_Paragraph.Add(p);
-            }
+                Application.ScreenUpdating = false;
+                Application.UndoRecord.StartCustomRecord("");
 
-            // Deletes
-            foreach (Paragraph p in list_Paragraph)
-            {
-                if (new List<string>
+                Importa_todos_estilos();
+                string estilo_nome = Dicionario_Botao_e_Estilo[sender as Button];
+
+
+                List<Paragraph> list_Paragraph = new List<Paragraph>();
+                foreach (Paragraph p in Application.Selection.Paragraphs)
+                {
+                    list_Paragraph.Add(p);
+                }
+
+                // Deletes
+                foreach (Paragraph p in list_Paragraph)
+                {
+                    if (new List<string>
                 {
                     "04 - Citações (PeriTAB)",
                     "05 - Seção_1 (PeriTAB)",
@@ -103,19 +106,19 @@ namespace PeriTAB
                     "15 - Quesitos (PeriTAB)",
                     "16 - Fecho (PeriTAB)"
                 }.Contains(estilo_nome))
-                {
-                    Deleta_Paragrafos_Em_Branco(p, p.Previous());
-                }
+                    {
+                        Deleta_Paragrafos_Em_Branco(p, p.Previous());
+                    }
 
-                if (new List<string>
+                    if (new List<string>
                 {
                     "04 - Citações (PeriTAB)",
                 }.Contains(estilo_nome))
-                {
-                    Deleta_Paragrafos_Em_Branco(p, p.Next());
-                }
+                    {
+                        Deleta_Paragrafos_Em_Branco(p, p.Next());
+                    }
 
-                if (new List<string>
+                    if (new List<string>
                 {
                     "05 - Seção_1 (PeriTAB)",
                     "06 - Seção_2 (PeriTAB)",
@@ -123,22 +126,22 @@ namespace PeriTAB
                     "08 - Seção_4 (PeriTAB)",
                     "09 - Seção_5 (PeriTAB)"
                 }.Contains(estilo_nome))
-                {
-                    Deleta_prefixo(p, new Regex(@"^\s*(M{0,3}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})(\.\d+)*\s*[-\u2013]\s*)")); // Expressão regular para identificar prefixos de números romanos + ponto + número arabico + espaços + hífen ou en-dash + espaços
+                    {
+                        Deleta_prefixo(p, new Regex(@"^\s*(M{0,3}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})(\.\d+)*\s*[-\u2013]\s*)")); // Expressão regular para identificar prefixos de números romanos + ponto + número arabico + espaços + hífen ou en-dash + espaços
+                    }
                 }
-            }
 
-            // Aplica Estilo
-            foreach (Paragraph p in list_Paragraph)
-            {
-                try { p.set_Style((object)estilo_nome); }
-                catch (System.Runtime.InteropServices.COMException) { success = false; } //Para impedir erro em parágrafos com modificação não permitida, como ContentControls
-            }
+                // Aplica Estilo
+                foreach (Paragraph p in list_Paragraph)
+                {
+                    try { p.set_Style((object)estilo_nome); }
+                    catch (System.Runtime.InteropServices.COMException) { } //Para impedir erro em parágrafos com modificação não permitida, como ContentControls
+                }
 
-            // Ajuste de formatação
-            foreach (Paragraph p in list_Paragraph)
-            {
-                if (new List<string>
+                // Ajuste de formatação
+                foreach (Paragraph p in list_Paragraph)
+                {
+                    if (new List<string>
                 {
                     "05 - Seção_1 (PeriTAB)",
                     "06 - Seção_2 (PeriTAB)",
@@ -147,63 +150,63 @@ namespace PeriTAB
                     "09 - Seção_5 (PeriTAB)",
                     "15 - Quesitos (PeriTAB)"
                 }.Contains(estilo_nome))
-                {
-                    Zera_SpaceBefore_Se_paragrafo_anterior(p, new List<string> { "05 - Seção_1 (PeriTAB)", "06 - Seção_2 (PeriTAB)", "07 - Seção_3 (PeriTAB)", "08 - Seção_4 (PeriTAB)", "09 - Seção_5 (PeriTAB)" });
-                    Zera_SpaceBefore_Se_paragrafo_anterior(p.Next(), new List<string> { "05 - Seção_1 (PeriTAB)", "06 - Seção_2 (PeriTAB)", "07 - Seção_3 (PeriTAB)", "08 - Seção_4 (PeriTAB)", "09 - Seção_5 (PeriTAB)" });
-                }
-                if (new List<string>
+                    {
+                        Zera_SpaceBefore_Se_paragrafo_anterior(p, new List<string> { "05 - Seção_1 (PeriTAB)", "06 - Seção_2 (PeriTAB)", "07 - Seção_3 (PeriTAB)", "08 - Seção_4 (PeriTAB)", "09 - Seção_5 (PeriTAB)" });
+                        Zera_SpaceBefore_Se_paragrafo_anterior(p.Next(), new List<string> { "05 - Seção_1 (PeriTAB)", "06 - Seção_2 (PeriTAB)", "07 - Seção_3 (PeriTAB)", "08 - Seção_4 (PeriTAB)", "09 - Seção_5 (PeriTAB)" });
+                    }
+                    if (new List<string>
                 {
                     "02 - Corpo do Texto (PeriTAB)"
                 }.Contains(estilo_nome))
-                {
-                    SpaceBefore18_Se_paragrafo_anterior_tabela_ou_figura(p);
-                    SpaceAfter18_Se_paragrafo_seguinte_tabela(p);
-                }
-                if (new List<string>
+                    {
+                        SpaceBefore18_Se_paragrafo_anterior_tabela_ou_figura(p);
+                        SpaceAfter18_Se_paragrafo_seguinte_tabela(p);
+                    }
+                    if (new List<string>
                 {
                     "10 - Enumerações (PeriTAB)"
                 }.Contains(estilo_nome))
-                {
-                    SpaceBefore18_Se_paragrafo_anterior_tabela_ou_figura(p);
-                    SpaceAfter18_Se_paragrafo_seguinte_tabela(p);
-                }
-                if (new List<string>
+                    {
+                        SpaceBefore18_Se_paragrafo_anterior_tabela_ou_figura(p);
+                        SpaceAfter18_Se_paragrafo_seguinte_tabela(p);
+                    }
+                    if (new List<string>
                 {
                     "12 - Legendas de Figuras (PeriTAB)"
                 }.Contains(estilo_nome))
-                {
-                    Alinha_Legenda_de_Figura(p);
-                    if (p.Next() != null) Alinha_Texto_de_Figura(p.Next());
-                }
-                if (new List<string>
+                    {
+                        Alinha_Legenda_de_Figura(p);
+                        if (p.Next() != null) Alinha_Texto_de_Figura(p.Next());
+                    }
+                    if (new List<string>
                 {
                     "13 - Texto de Figuras (PeriTAB)"
                 }.Contains(estilo_nome))
-                {
-                    Alinha_Texto_de_Figura(p);
-                }
-                if (new List<string>
+                    {
+                        Alinha_Texto_de_Figura(p);
+                    }
+                    if (new List<string>
                 {
                     "14 - Legendas de Tabelas (PeriTAB)"
                 }.Contains(estilo_nome))
-                {
-                    Alinha_Legenda_de_Tabela(p);
-                }
-                if (new List<string>
+                    {
+                        Alinha_Legenda_de_Tabela(p);
+                    }
+                    if (new List<string>
                 {
                     "15 - Quesitos (PeriTAB)"
                 }.Contains(estilo_nome))
-                {
-                    Ajusta_Quesito(p, new Regex(@"^\s*([a-zA-Z0-9]+\s*[-\u2013.)])\s*")); // Expressão regular para identificar numeração de quesitos
+                    {
+                        Ajusta_Quesito(p, new Regex(@"^\s*([a-zA-Z0-9]+\s*[-\u2013.)])\s*")); // Expressão regular para identificar numeração de quesitos
+                    }
                 }
             }
-            Application.UndoRecord.EndCustomRecord();
-            Application.ScreenUpdating = true;
-
-            if (success) { msg_StatusBar += "Sucesso"; } else { msg_StatusBar += "Falha"; }
-            Application.StatusBar = msg_StatusBar;
-
-            Button.Invoke((Action)(() => Button.Enabled = true));
+            finally
+            {
+                Application.UndoRecord.EndCustomRecord();
+                Application.ScreenUpdating = true;
+                Button.Invoke((Action)(() => Button.Enabled = true));
+            }
         }
 
         public void Alinha_Legenda_de_Figura(Paragraph p)
@@ -492,7 +495,24 @@ namespace PeriTAB
         {
             Application Application = Globals.ThisAddIn.Application;
             string ActiveDocument_FullName = Application.ActiveDocument.FullName;
-            Application.OrganizerCopy(Ribbon.Variables.Caminho_template, ActiveDocument_FullName, "Normal", WdOrganizerObject.wdOrganizerObjectStyles);
+            try
+            {
+                Application.OrganizerCopy(Ribbon.Variables.Caminho_template, ActiveDocument_FullName, "Normal", WdOrganizerObject.wdOrganizerObjectStyles);
+            } catch (COMException) 
+            {
+                if (!File.Exists(ActiveDocument_FullName))
+                {
+                    MessageBox.Show(
+                        "Ocorreu um erro ao acessar o documento ativo.\n" +
+                        "Isso pode ocorrer quando o documento está em um caminho muito longo.\n\n" +
+                        "Caminho atual:\n" + ActiveDocument_FullName,
+                        "PeriTAB - Caminho do documento ativo",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning
+                    );
+                }
+                return;
+            }
             Application.OrganizerCopy(Ribbon.Variables.Caminho_template, ActiveDocument_FullName, "Legenda", WdOrganizerObject.wdOrganizerObjectStyles);
             Application.OrganizerCopy(Ribbon.Variables.Caminho_template, ActiveDocument_FullName, "Texto de nota de rodapé", WdOrganizerObject.wdOrganizerObjectStyles);
             List<string> listaEstilos = Dicionario_Estilo_e_Botao.Keys.ToList();
@@ -508,8 +528,12 @@ namespace PeriTAB
 
             while (paragrafoAtual != null && string.IsNullOrWhiteSpace(paragrafoAtual.Range.Text))
             {
-                paragrafoAtual.Range.Delete();
-                paragrafoAtual = (paragrafoAtual == paragrafoInicial.Next()) ? paragrafoAtual.Next() : paragrafoAtual.Previous();
+                try
+                {
+                    paragrafoAtual.Range.Delete();
+                    paragrafoAtual = (paragrafoAtual == paragrafoInicial.Next()) ? paragrafoAtual.Next() : paragrafoAtual.Previous();
+                }
+                catch { return; }
             }
         }
         private void Deleta_prefixo(Paragraph p, Regex prefixo)  //Deleta parágrafos anteriores em branco ou apenas com espaços
@@ -645,3 +669,4 @@ namespace PeriTAB
 
     }
 }
+

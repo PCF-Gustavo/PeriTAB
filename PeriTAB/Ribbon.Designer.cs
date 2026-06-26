@@ -51,6 +51,7 @@ namespace PeriTAB{
             Microsoft.Office.Tools.Ribbon.RibbonDropDownItem ribbonDropDownItemImpl9 = this.Factory.CreateRibbonDropDownItem();
             Microsoft.Office.Tools.Ribbon.RibbonDropDownItem ribbonDropDownItemImpl10 = this.Factory.CreateRibbonDropDownItem();
             Microsoft.Office.Tools.Ribbon.RibbonDropDownItem ribbonDropDownItemImpl11 = this.Factory.CreateRibbonDropDownItem();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Ribbon));
             this.tab_default = this.Factory.CreateRibbonTab();
             this.tab = this.Factory.CreateRibbonTab();
             this.group_porextenso = this.Factory.CreateRibbonGroup();
@@ -648,7 +649,7 @@ namespace PeriTAB{
             // Button_renomeia_documento
             // 
             this.Button_renomeia_documento.ControlSize = Microsoft.Office.Core.RibbonControlSize.RibbonControlSizeLarge;
-            this.Button_renomeia_documento.Image = global::PeriTAB.Properties.Resources.abc;
+            this.Button_renomeia_documento.Image = ((System.Drawing.Image)(resources.GetObject("Button_renomeia_documento.Image")));
             this.Button_renomeia_documento.Label = "Renomeia documento";
             this.Button_renomeia_documento.Name = "Button_renomeia_documento";
             this.Button_renomeia_documento.ShowImage = true;

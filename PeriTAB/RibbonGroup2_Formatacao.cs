@@ -64,7 +64,6 @@ namespace PeriTAB
                     next_section.PageSetup.DifferentFirstPageHeaderFooter = 0;
                     next_section.PageSetup.OddAndEvenPagesHeaderFooter = 0;
                 }
-                //progress?.Report();
                 foreach (Section section in Application.ActiveDocument.Sections)
                 {
                     foreach (HeaderFooter footer in section.Footers)
@@ -151,7 +150,6 @@ namespace PeriTAB
 
                 foreach (Range storyRange in ActiveDocument.StoryRanges) storyRange.Fields.Update();
                 progress?.Report(1);
-
                 Globals.ThisAddIn.Dicionario_Window_e_UserControl.Values.First().Importa_todos_estilos();
 
                 progress?.Report(2);
@@ -178,8 +176,6 @@ namespace PeriTAB
                     section.PageSetup.RightMargin = Application.CentimetersToPoints(2);
                     section.PageSetup.HeaderDistance = Application.CentimetersToPoints(1);
                     section.PageSetup.FooterDistance = Application.CentimetersToPoints(.5f);
-                    //section.PageSetup.DifferentFirstPageHeaderFooter = -1;
-                    //section.PageSetup.OddAndEvenPagesHeaderFooter = 0;
                     section.PageSetup.MirrorMargins = 0;
                 }
                 progress?.Report(3);
@@ -328,100 +324,81 @@ namespace PeriTAB
                     }
                 }
                 progress?.Report(7);
+                
                 // FECHO
-
-
                 Range fecho_range = EncontrarUltimoParagrafo_wildcard("[nN]ada([ ]*)mais([ ]*)havendo*CRIMINAL([ ]*)FEDERAL");
-
-                if (fecho_range == null)
-                    return Task.CompletedTask;
 
                 Range assinado_range =
                     EncontrarUltimoParagrafo_wildcard("[aA]ssinado [dD]igitalmente") ??
                     EncontrarUltimoParagrafo_wildcard("[dD]igitalmente [aA]ssinado");
 
-                if (assinado_range == null)
-                    return Task.CompletedTask;
-
-                // Nome do perito
-                Paragraph nomeParagrafo = assinado_range.Paragraphs[1].Next();
-
-                Range nomeRange = nomeParagrafo.Range.Duplicate;
-                nomeRange.End -= 1; // remove \r
-
-                string nome_do_perito = nomeRange.Text;
-
-                // Extrair complemento
-                string complemento_texto = null;
-
-                var match = Regex.Match(
-                    fecho_range.Text,
-                    @"páginas\s*(.*?)\s*,\s*digitalmente",
-                    RegexOptions.IgnoreCase
-                );
-
-                if (match.Success)
-                    complemento_texto = match.Groups[1].Value;
-
-                // Inserir autotexto
-                Globals.Ribbons.Ribbon.Inserir_autotexto(fecho_range, "fecho_1_PeriTAB");
-
-                // Reencontrar assinatura
-                Range assinado_range2 = EncontrarUltimoParagrafo("assinado digitalmente");
-
-                Paragraph nomeParagrafo2 = assinado_range2.Paragraphs[1].Next();
-
-                Range nomeRange2 = nomeParagrafo2.Range.Duplicate;
-                nomeRange2.End -= 1; // remove \r
-
-                nomeRange2.Text = nome_do_perito;
-                nomeRange2.HighlightColorIndex = WdColorIndex.wdAuto;
-                nomeRange2.ParagraphFormat.KeepWithNext = -1;
-
-                // Inserir complemento
-                if (complemento_texto != null)
+                if (fecho_range != null && assinado_range != null)
                 {
-                    Range fechoLinha = assinado_range2.Paragraphs[1].Previous().Range;
 
-                    Range busca = fechoLinha.Duplicate;
 
-                    if (busca.Find.Execute(", digitalmente"))
+                    // Nome do perito
+                    Paragraph nomeParagrafo = assinado_range.Paragraphs[1].Next();
+
+                    Range nomeRange = nomeParagrafo.Range.Duplicate;
+                    nomeRange.End -= 1; // remove \r
+
+                    string nome_do_perito = nomeRange.Text;
+
+                    // Extrair complemento
+                    string complemento_texto = null;
+
+                    var match = Regex.Match(
+                        fecho_range.Text,
+                        @"páginas\s*(.*?)\s*,\s*digitalmente",
+                        RegexOptions.IgnoreCase
+                    );
+
+                    if (match.Success)
+                        complemento_texto = match.Groups[1].Value;
+
+                    // Inserir autotexto
+                    Globals.Ribbons.Ribbon.Inserir_autotexto(fecho_range, "fecho_1_PeriTAB");
+
+                    // Reencontrar assinatura
+                    Range assinado_range2 = EncontrarUltimoParagrafo("assinado digitalmente");
+
+                    Paragraph nomeParagrafo2 = assinado_range2.Paragraphs[1].Next();
+
+                    Range nomeRange2 = nomeParagrafo2.Range.Duplicate;
+                    nomeRange2.End -= 1; // remove \r
+
+                    nomeRange2.Text = nome_do_perito;
+                    nomeRange2.HighlightColorIndex = WdColorIndex.wdAuto;
+                    nomeRange2.ParagraphFormat.KeepWithNext = -1;
+
+                    // Inserir complemento
+                    if (complemento_texto != null)
                     {
-                        Range insercao = busca.Duplicate;
-                        insercao.Collapse(WdCollapseDirection.wdCollapseStart);
+                        Range fechoLinha = assinado_range2.Paragraphs[1].Previous().Range;
 
-                        insercao.InsertAfter(complemento_texto);
+                        Range busca = fechoLinha.Duplicate;
 
-                        Range destaque = insercao.Duplicate;
-                        destaque.SetRange(insercao.Start, insercao.Start + complemento_texto.Length);
-                        destaque.HighlightColorIndex = WdColorIndex.wdYellow;
+                        if (busca.Find.Execute(", digitalmente"))
+                        {
+                            Range insercao = busca.Duplicate;
+                            insercao.Collapse(WdCollapseDirection.wdCollapseStart);
 
-                        fechoLinha.Fields.Update();
+                            insercao.InsertAfter(complemento_texto);
+
+                            Range destaque = insercao.Duplicate;
+                            destaque.SetRange(insercao.Start, insercao.Start + complemento_texto.Length);
+                            destaque.HighlightColorIndex = WdColorIndex.wdYellow;
+
+                            fechoLinha.Fields.Update();
+                        }
                     }
                 }
 
-
-
-
-
-
                 progress?.Report(8);
+                
                 // DESTACA EM AMARELO TEXTO PRETOS (Red = 1, Green = 1, Blue = 0)
                 Color quase_preto = Color.FromArgb(1, 1, 0);
                 WdColor WdColor_quase_preto = (WdColor)(quase_preto.R + 0x100 * quase_preto.G + 0x10000 * quase_preto.B);
-                //foreach (Range StoryRanges in ActiveDocument.StoryRanges)
-                //{
-                //    foreach (Range word in StoryRanges.Words)
-                //    {
-
-                //        if (word.Font.Color == WdColor_quase_preto)
-                //        {
-                //            // Destaca o texto em amarelo
-                //            word.HighlightColorIndex = WdColorIndex.wdYellow;
-                //        }
-                //    }
-                //}
-
                 foreach (Range story in ActiveDocument.StoryRanges)
                 {
                     Range currentStory = story;
@@ -445,16 +422,6 @@ namespace PeriTAB
                 }
 
                 progress?.Report(9);
-                // DESTACA TODAS AS IMAGENS COM BORDAS AMARELAS
-                foreach (InlineShape ishape in ActiveDocument.StoryRanges[WdStoryType.wdMainTextStory].InlineShapes)
-                {
-                    if (ishape.Type == WdInlineShapeType.wdInlineShapeLinkedPicture | ishape.Type == WdInlineShapeType.wdInlineShapePicture)
-                    {
-                        ishape.Line.Visible = MsoTriState.msoTrue;
-                        ishape.Line.Weight = 3;
-                        ishape.Line.ForeColor.RGB = Color.FromArgb(0, 255, 255).ToArgb();
-                    }
-                }
                 iClass_ContentControlOnExit_Event.Evento_ContentControlOnExit();
                 return Task.CompletedTask;
             }, barra_de_progresso: true, desabilitar_ScreenUpdating: true, aviso_aguardar: true);
