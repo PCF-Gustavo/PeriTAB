@@ -376,6 +376,12 @@ namespace PeriTAB
             {
                 await action(progress);
             }
+
+            catch (OperationCanceledException)
+            {
+                success = true;
+                mensagemFalha = "";
+            }
             catch (Exception ex)
             {
                 success = false;

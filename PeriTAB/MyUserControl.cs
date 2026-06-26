@@ -66,7 +66,7 @@ namespace PeriTAB
         {
         }
 
-        private void MyUserControl_Button_Click(object sender, EventArgs e)
+        private async void MyUserControl_Button_Click(object sender, EventArgs e)
         {
             Application Application = Globals.ThisAddIn.Application;
 
@@ -190,7 +190,7 @@ namespace PeriTAB
                     "14 - Legendas de Tabelas (PeriTAB)"
                 }.Contains(estilo_nome))
                     {
-                        Alinha_Legenda_de_Tabela(p);
+                        await Alinha_Legenda_de_Tabela(p);
                     }
                     if (new List<string>
                 {
@@ -379,7 +379,8 @@ namespace PeriTAB
                 }
             }
         }
-        private void Alinha_Legenda_de_Tabela(Paragraph p)
+        //private void Alinha_Legenda_de_Tabela(Paragraph p)
+        private async Task Alinha_Legenda_de_Tabela(Paragraph p)
         {
             PageSetup sectionPageSetup = p.Range.Sections[1].PageSetup;
             Paragraph nextParagraph = p.Next();
@@ -395,9 +396,11 @@ namespace PeriTAB
                 InlineShape Imagem = nextParagraph.Range.InlineShapes[1];
 
                 // ERRO NO CALCULO DA INFORMATION. NAO SEI POR QUE, MAS QUANDO CALCULA PELA SEGUNDA VEZ, FUNCIONA. - AINDA ASSIM HÁ UM ERRO INTERMITENTE QUE NÃO CONSEGUI SOLUCIONAR (adicionei um terceiro calculo de information para tentar solucionar o problema intermitente)
+                // Teste: tirar coisas repetidas e colcoar a funcao Forca_Recalculo_Layout_Word
+                await Forca_Recalculo_Layout_Word();
                 float LeftPosition = Imagem.Range.get_Information(WdInformation.wdHorizontalPositionRelativeToTextBoundary);
-                LeftPosition = Imagem.Range.get_Information(WdInformation.wdHorizontalPositionRelativeToPage);
-                LeftPosition = Imagem.Range.get_Information(WdInformation.wdHorizontalPositionRelativeToPage);
+                //LeftPosition = Imagem.Range.get_Information(WdInformation.wdHorizontalPositionRelativeToPage);
+                //LeftPosition = Imagem.Range.get_Information(WdInformation.wdHorizontalPositionRelativeToPage);
                 float RightPosition = LeftPosition + Imagem.Width;
 
                 p.Range.ParagraphFormat.LeftIndent = LeftPosition - LeftMargin;
@@ -407,10 +410,10 @@ namespace PeriTAB
             if (nextParagraph.Range.Tables.Count == 1)
             {
                 Table tabela = nextParagraph.Range.Tables[1];
-                
+                await Forca_Recalculo_Layout_Word();
                 float TextLeftPosition = tabela.Range.get_Information(WdInformation.wdHorizontalPositionRelativeToTextBoundary);
                 float PageLeftPosition = tabela.Range.get_Information(WdInformation.wdHorizontalPositionRelativeToPage);
-                PageLeftPosition = tabela.Range.get_Information(WdInformation.wdHorizontalPositionRelativeToPage);
+                //PageLeftPosition = tabela.Range.get_Information(WdInformation.wdHorizontalPositionRelativeToPage);
 
                 float maxTabela_Width = 0;
                 
@@ -446,6 +449,15 @@ namespace PeriTAB
             }
         }
 
+        private async Task Forca_Recalculo_Layout_Word()
+        {
+            Application Application = Globals.ThisAddIn.Application;
+
+            Application.ActiveDocument.Repaginate();
+            Application.ScreenRefresh();
+
+            await Task.Yield();
+        }
         private void Zera_SpaceBefore_Se_paragrafo_anterior(Paragraph p, List<string> list)
         {
             if (p != null)

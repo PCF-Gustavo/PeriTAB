@@ -196,7 +196,7 @@ namespace PeriTAB
                     }
                     catch (CryptographicException)
                     {
-                        return false;
+                        throw new OperationCanceledException();
                     }
                 }
             }
