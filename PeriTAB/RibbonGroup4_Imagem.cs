@@ -9,9 +9,12 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
+using System.Windows.Controls;
 using System.Windows.Forms;
 using Application = Microsoft.Office.Interop.Word.Application;
+using Image = System.Drawing.Image;
 using Task = System.Threading.Tasks.Task;
+using Word = Microsoft.Office.Interop.Word;
 
 
 namespace PeriTAB
@@ -167,8 +170,8 @@ namespace PeriTAB
                     else throw new Exception("Não há imagens no Clipboard.");
                 }
                 else throw new Exception("Não há imagens no Clipboard.");
-				return Task.CompletedTask;
-			}, barra_de_progresso: true, desabilitar_ScreenUpdating: true);
+                return Task.CompletedTask;
+            }, barra_de_progresso: true, desabilitar_ScreenUpdating: true);
         }
 
         public class Comparer_Windows_order : IComparer<string> /*implement an IComparer to get the same sort behavior as Windows Explorer*/
@@ -183,7 +186,7 @@ namespace PeriTAB
             }
         }
 
-        private Microsoft.Office.Interop.Word.Shape Apenas_TelaDeDesenho_Selecionada()
+        private Word.Shape Apenas_TelaDeDesenho_Selecionada()
         {
             Selection selecao = Globals.ThisAddIn.Application.Selection;
 
@@ -297,8 +300,8 @@ namespace PeriTAB
                         }
                     }
                 }
-				return Task.CompletedTask;
-			}, barra_de_progresso: true, desabilitar_ScreenUpdating: true);
+                return Task.CompletedTask;
+            }, barra_de_progresso: true, desabilitar_ScreenUpdating: true);
         }
 
         private async void Button_autodimensiona_imagem_Click(object sender, RibbonControlEventArgs e)
@@ -308,7 +311,7 @@ namespace PeriTAB
                 Application Application = Globals.ThisAddIn.Application;
                 InlineShapes InlineShapes = Application.Selection.InlineShapes;
                 Document ActiveDocument = Application.ActiveDocument;
-                
+
 
                 if (InlineShapes.Count < 1) throw new Exception("Não há imagens selecionadas.");
 
@@ -439,8 +442,8 @@ namespace PeriTAB
                         }
                     }
                 }
-				return Task.CompletedTask;
-			}, barra_de_progresso: true, desabilitar_ScreenUpdating: true, aviso_aguardar: true);
+                return Task.CompletedTask;
+            }, barra_de_progresso: true, desabilitar_ScreenUpdating: true, aviso_aguardar: true);
         }
         void Redimenionar_imagens_por_busca_binaria(List<InlineShape> imagens, bool fit_to_page)
         {
@@ -545,8 +548,8 @@ namespace PeriTAB
                         ishape.Line.ForeColor.RGB = Color.FromArgb(0, 0, 0).ToArgb();
                     }
                 }
-				return Task.CompletedTask;
-			});
+                return Task.CompletedTask;
+            });
         }
 
         private async void Button_borda_vermelha_Click(object sender, RibbonControlEventArgs e)
@@ -562,8 +565,8 @@ namespace PeriTAB
                         ishape.Line.ForeColor.RGB = Color.FromArgb(0, 0, 255).ToArgb();
                     }
                 }
-				return Task.CompletedTask;
-			});
+                return Task.CompletedTask;
+            });
         }
 
         private async void Button_borda_amarela_Click(object sender, RibbonControlEventArgs e)
@@ -579,8 +582,8 @@ namespace PeriTAB
                         ishape.Line.ForeColor.RGB = Color.FromArgb(0, 255, 255).ToArgb();
                     }
                 }
-				return Task.CompletedTask;
-			});
+                return Task.CompletedTask;
+            });
         }
 
         private async void Button_legenda_imagem_Click(object sender, RibbonControlEventArgs e)
@@ -651,7 +654,7 @@ namespace PeriTAB
         {
             await Executar_Ribbon(sender, e, progress =>
             {
-            List<Microsoft.Office.Interop.Word.Shape> listaShapes = new List<Microsoft.Office.Interop.Word.Shape>();
+                List<Microsoft.Office.Interop.Word.Shape> listaShapes = new List<Microsoft.Office.Interop.Word.Shape>();
                 foreach (Microsoft.Office.Interop.Word.Shape ishape in Globals.ThisAddIn.Application.Selection.Range.ShapeRange)
                 {
                     if (ishape.Type == MsoShapeType.msoAutoShape | ishape.Type == MsoShapeType.msoFreeform | ishape.Type == MsoShapeType.msoLine | ishape.Type == MsoShapeType.msoTextBox)
@@ -686,18 +689,51 @@ namespace PeriTAB
         {
             await Executar_Ribbon(sender, e, progress =>
             {
-                List<InlineShape> listaShapes = new List<InlineShape>();
-                foreach (InlineShape ishape in Globals.ThisAddIn.Application.Selection.InlineShapes)
+                Selection selection = Globals.ThisAddIn.Application.Selection;
+
+                Word.Range selectedRange = selection.Range;
+
+                int inicioSelecao = selectedRange.Start;
+                int fimSelecao = selectedRange.End;
+
+
+                // Remove imagens InlineShape
+                List<Word.InlineShape> Lista_InlineShape = new List<Word.InlineShape>();
+
+                foreach (Word.InlineShape inlineShape in selection.InlineShapes)
                 {
-                    if (ishape.Type == WdInlineShapeType.wdInlineShapeLinkedPicture | ishape.Type == WdInlineShapeType.wdInlineShapePicture)
+                    if (inlineShape.Type == Word.WdInlineShapeType.wdInlineShapeLinkedPicture ||
+                        inlineShape.Type == Word.WdInlineShapeType.wdInlineShapePicture)
                     {
-                        listaShapes.Add(ishape);
+                        Lista_InlineShape.Add(inlineShape);
                     }
                 }
-                foreach (InlineShape ishape in listaShapes)
+                foreach (InlineShape inlineShape in Lista_InlineShape)
                 {
-                    ishape.Delete();
+                    inlineShape.Delete();
                 }
+
+                // Remove imagens Shape e telas de desenho(canvas)
+                List<Word.Shape> Lista_Shape = new List<Word.Shape>();
+                foreach (Word.Shape Shape in Globals.ThisAddIn.Application.ActiveDocument.Shapes)
+                {
+                    if (Shape.Type == MsoShapeType.msoPicture ||
+                        Shape.Type == MsoShapeType.msoLinkedPicture ||
+                        Shape.Type == MsoShapeType.msoCanvas)
+                    {
+                        Word.Range anchor = Shape.Anchor;
+
+                        if (anchor.Start >= inicioSelecao && anchor.Start <= fimSelecao)
+                        {
+                            Lista_Shape.Add(Shape);
+                        }
+                    }
+                }
+                foreach (Word.Shape shape in Lista_Shape)
+                {
+                    shape.Delete();
+                }
+
                 return Task.CompletedTask;
             });
         }
