@@ -453,5 +453,9 @@ namespace PeriTAB
             return progressBar;
         }
 
+        private void Button_remove_formatacao_Click_1(object sender, RibbonControlEventArgs e)
+        {
+
+        }
     }
 }

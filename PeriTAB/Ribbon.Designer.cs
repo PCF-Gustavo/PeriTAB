@@ -92,7 +92,6 @@ namespace PeriTAB{
             this.button1 = this.Factory.CreateRibbonButton();
             this.menu_remover_imagem = this.Factory.CreateRibbonMenu();
             this.button_remove_borda = this.Factory.CreateRibbonButton();
-            this.button_remove_formatacao = this.Factory.CreateRibbonButton();
             this.button_remove_forma = this.Factory.CreateRibbonButton();
             this.button_remove_texto_alt = this.Factory.CreateRibbonButton();
             this.button_remove_imagem = this.Factory.CreateRibbonButton();
@@ -480,7 +479,6 @@ namespace PeriTAB{
             // 
             this.menu_remover_imagem.Image = global::PeriTAB.Properties.Resources.x;
             this.menu_remover_imagem.Items.Add(this.button_remove_borda);
-            this.menu_remover_imagem.Items.Add(this.button_remove_formatacao);
             this.menu_remover_imagem.Items.Add(this.button_remove_forma);
             this.menu_remover_imagem.Items.Add(this.button_remove_texto_alt);
             this.menu_remover_imagem.Items.Add(this.button_remove_imagem);
@@ -495,14 +493,6 @@ namespace PeriTAB{
             this.button_remove_borda.Name = "button_remove_borda";
             this.button_remove_borda.ShowImage = true;
             this.button_remove_borda.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.Button_remove_borda_Click);
-            // 
-            // button_remove_formatacao
-            // 
-            this.button_remove_formatacao.Label = "Formatação";
-            this.button_remove_formatacao.Name = "button_remove_formatacao";
-            this.button_remove_formatacao.OfficeImageId = "RestoreImageSize";
-            this.button_remove_formatacao.ShowImage = true;
-            this.button_remove_formatacao.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.Button_remove_formatacao_Click_1);
             // 
             // button_remove_forma
             // 
@@ -790,7 +780,6 @@ namespace PeriTAB{
         internal Microsoft.Office.Tools.Ribbon.RibbonButton button_borda_amarela;
         internal Microsoft.Office.Tools.Ribbon.RibbonMenu menu_remover_imagem;
         internal Microsoft.Office.Tools.Ribbon.RibbonButton button_remove_borda;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button_remove_formatacao;
         internal Microsoft.Office.Tools.Ribbon.RibbonButton button_remove_forma;
         internal Microsoft.Office.Tools.Ribbon.RibbonButton button_remove_texto_alt;
         internal Microsoft.Office.Tools.Ribbon.RibbonButton button_remove_imagem;

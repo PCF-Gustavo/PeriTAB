@@ -647,21 +647,6 @@ namespace PeriTAB
             });
         }
 
-        private async void Button_remove_formatacao_Click_1(object sender, RibbonControlEventArgs e)
-        {
-            await Executar_Ribbon(sender, e, progress =>
-            {
-                foreach (InlineShape ishape in Globals.ThisAddIn.Application.Selection.InlineShapes)
-                {
-                    if (ishape.Type == WdInlineShapeType.wdInlineShapeLinkedPicture | ishape.Type == WdInlineShapeType.wdInlineShapePicture)
-                    {
-                        ishape.Reset();
-                    }
-                }
-                return Task.CompletedTask;
-            });
-        }
-
         private async void Button_remove_forma_Click(object sender, RibbonControlEventArgs e)
         {
             await Executar_Ribbon(sender, e, progress =>
