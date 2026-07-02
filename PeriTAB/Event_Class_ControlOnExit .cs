@@ -66,7 +66,7 @@ namespace PeriTAB
         public static List<string> Lista_Subtitulos = new List<string>()
         {
              { "CONTÁBIL-FINANCEIRO" }
-            ,{ "REGISTROS DE ÁUDIO E IMAGENS" }
+            ,{ "REGISTROS DE ÁUDIO, IMAGENS E DOCUMENTOS DIGITAIS" }
             ,{ "ENGENHARIA" }
             ,{ "INFORMÁTICA" }
             ,{ "QUÍMICA FORENSE" }
@@ -77,14 +77,14 @@ namespace PeriTAB
             ,{ "DOCUMENTOSCOPIA" }
             ,{ "BIOMETRIA FORENSE" }
             ,{ "MERCEOLOGIA" }
-            ,{ "BALÍSTICA E CARACTERIZAÇÃO FÍSICA DE MATERIAIS" }
+            ,{ "BALÍSTICA" }
             ,{ "GENÉTICA FORENSE" }
             ,{ "BOMBAS E EXPLOSIVOS" }
             ,{ "MEDICINA E ODONTOLOGIA FORENSE" }
             ,{ "ELETROELETRÔNICOS" }
             ,{ "CARACTERIZAÇÃO FÍSICA DE MATERIAIS" }
             ,{ "CONSTATAÇÃO DE DROGA (PRISÃO EM FLAGRANTE)" }
-            ,{ "GEOLOGIA" }
+            ,{ "RECURSOS MINERAIS" }
         };
 
         private static Dictionary<string, string> dict_Secao_de_conclusao_e_Fim_do_preambulo = new Dictionary<string, string>()
