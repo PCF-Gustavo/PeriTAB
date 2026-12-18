@@ -424,7 +424,7 @@ namespace PeriTAB
                 progress?.Report(9);
                 iClass_ContentControlOnExit_Event.Evento_ContentControlOnExit();
                 return Task.CompletedTask;
-            }, barra_de_progresso: true, desabilitar_ScreenUpdating: true, aviso_aguardar: true);
+            }, barra_de_progresso: true, desabilitar_ScreenUpdating: true, aviso_aguardar: false);
         }
 
         private Range EncontrarRangedoIniciodoLaudo(Document doc)

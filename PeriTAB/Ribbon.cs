@@ -1,16 +1,17 @@
-﻿using Microsoft.Office.Core;
-using Microsoft.Office.Interop.Word;
-using Microsoft.Office.Tools.Ribbon;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Windows.Shapes;
+using Microsoft.Office.Core;
+using Microsoft.Office.Interop.Word;
+using Microsoft.Office.Tools.Ribbon;
 using Application = Microsoft.Office.Interop.Word.Application;
 using Font = System.Drawing.Font;
 using Path = System.IO.Path;
@@ -123,23 +124,9 @@ namespace PeriTAB
             return null;
         }
 
-        private /*async*/ void Button_teste_Click(object sender, RibbonControlEventArgs e)
+        private void Button_teste_Click(object sender, RibbonControlEventArgs e)
         {
-            //await Executar_Ribbon_com_UI_responsiva(sender, e, progress =>
-            //{
-            //    int total = 100000;
-            //    for (int i = 0; i < total; i++)
-            //    {
-            //        double result = 0;
 
-            //        for (int j = 0; j < 1000; j++)
-            //        {
-            //            result += Math.Sqrt(j) * Math.Cos(j);
-            //        }
-
-            //        progress?.Report((int)((i * 10.0) / total));
-            //    }
-            //}, barra_de_progresso: true, desabilitar_ScreenUpdating: false, desabilitar_TrackRevisions: false);
         }
 
 
@@ -453,9 +440,6 @@ namespace PeriTAB
             return progressBar;
         }
 
-        private void Button_remove_formatacao_Click_1(object sender, RibbonControlEventArgs e)
-        {
-
-        }
+       
     }
 }

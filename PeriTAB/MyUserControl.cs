@@ -148,6 +148,7 @@ namespace PeriTAB
                     "07 - Seção_3 (PeriTAB)",
                     "08 - Seção_4 (PeriTAB)",
                     "09 - Seção_5 (PeriTAB)",
+                    "14 - Legendas de Tabelas (PeriTAB)",
                     "15 - Quesitos (PeriTAB)"
                 }.Contains(estilo_nome))
                     {
@@ -222,13 +223,16 @@ namespace PeriTAB
             float minLeftPosition = PageWidth;
             float maxRightPosition = 0;
 
-            // FIGURA(S) NO PARÁGRAFO ANTERIOR
-            if (previousParagraph.Range.InlineShapes.Count > 0)
+            //await Forca_Recalculo_Layout_Word();
+
+            // FIGURA(S) NO PARÁGRAFO ANTERIOR (SEM TABELAS)
+            //if (previousParagraph.Range.InlineShapes.Count > 0)
+            if (previousParagraph.Range.InlineShapes.Count > 0 && !previousParagraph.Range.Information[WdInformation.wdWithInTable] && !p.Range.Information[WdInformation.wdWithInTable])
             {
                 foreach (InlineShape Imagem in previousParagraph.Range.InlineShapes)
                 {
-                    // ERRO NO CALCULO DA INFORMATION. NAO SEI POR QUE, MAS QUANDO CALCULA PELA SEGUNDA VEZ, FUNCIONA. - AINDA ASSIM HÁ UM ERRO INTERMITENTE QUE NÃO CONSEGUI SOLUCIONAR (adicionei um terceiro calculo de information para tentar solucionar o problema intermitente)
-                    float LeftPosition = Imagem.Range.get_Information(WdInformation.wdHorizontalPositionRelativeToTextBoundary);
+                    // ERRO NO CALCULO DA INFORMATION. NAO SEI POR QUE, MAS QUANDO CALCULA PELA SEGUNDA E/OU TERCEIRA VEZ, FUNCIONA. - AINDA ASSIM HÁ UM ERRO INTERMITENTE QUE NÃO CONSEGUI SOLUCIONAR
+                    float LeftPosition = Imagem.Range.get_Information(WdInformation.wdHorizontalPositionRelativeToPage);
                     LeftPosition = Imagem.Range.get_Information(WdInformation.wdHorizontalPositionRelativeToPage);
                     LeftPosition = Imagem.Range.get_Information(WdInformation.wdHorizontalPositionRelativeToPage);
                     float RightPosition = LeftPosition + Imagem.Width;
@@ -239,52 +243,52 @@ namespace PeriTAB
                 p.Range.ParagraphFormat.LeftIndent = minLeftPosition - LeftMargin;
                 p.Range.ParagraphFormat.RightIndent = PageWidth - maxRightPosition - RightMargin;
 
-                // Ajuste para tabela
-                if (previousParagraph.Range.Information[WdInformation.wdWithInTable] && p.Range.Information[WdInformation.wdWithInTable])
-                {
-                    // Teste para mesma tabela
-                    Table Table1 = previousParagraph.Range.Tables[1];
-                    Table Table2 = p.Range.Tables[1];
-                    Table1.ID = "tabela 1";
-                    if (Table2.ID == "tabela 1")
-                    {
-                        Table tabela = Table1;
+                ////Ajuste para tabela
+                //if (previousParagraph.Range.Information[WdInformation.wdWithInTable] && p.Range.Information[WdInformation.wdWithInTable])
+                //{
+                //    // Teste para mesma tabela
+                //    Table Table1 = previousParagraph.Range.Tables[1];
+                //    Table Table2 = p.Range.Tables[1];
+                //    Table1.ID = "tabela 1";
+                //    if (Table2.ID == "tabela 1")
+                //    {
+                //        Table tabela = Table1;
 
-                        // Teste para mesma celula
-                        Cell Cell1 = previousParagraph.Range.Cells[1];
-                        Cell Cell2 = p.Range.Cells[1];
-                        Cell1.ID = "celula 1";
-                        if (Cell2.ID == "celula 1")
-                        {
-                            Cell celula = Cell1;
+                //        // Teste para mesma celula
+                //        Cell Cell1 = previousParagraph.Range.Cells[1];
+                //        Cell Cell2 = p.Range.Cells[1];
+                //        Cell1.ID = "celula 1";
+                //        if (Cell2.ID == "celula 1")
+                //        {
+                //            Cell celula = Cell1;
 
-                            float larguraEsquerda = 0;
-                            for (int n = 1; n < celula.ColumnIndex; n++)
-                            {
-                                larguraEsquerda += tabela.Cell(celula.RowIndex, n).Width;
-                            }
-                            p.Range.ParagraphFormat.LeftIndent -= larguraEsquerda + tabela.LeftPadding;
+                //            float larguraEsquerda = 0;
+                //            for (int n = 1; n < celula.ColumnIndex; n++)
+                //            {
+                //                larguraEsquerda += tabela.Cell(celula.RowIndex, n).Width;
+                //            }
+                //            p.Range.ParagraphFormat.LeftIndent -= larguraEsquerda + tabela.LeftPadding;
 
-                            float larguraDireita = 0;
-                            for (int n = celula.ColumnIndex + 1; n <= tabela.Rows[1].Cells.Count; n++)
-                            {
-                                larguraDireita += tabela.Cell(celula.RowIndex, n).Width;
-                            }
+                //            float larguraDireita = 0;
+                //            for (int n = celula.ColumnIndex + 1; n <= tabela.Rows[1].Cells.Count; n++)
+                //            {
+                //                larguraDireita += tabela.Cell(celula.RowIndex, n).Width;
+                //            }
 
-                            p.Range.ParagraphFormat.RightIndent -= larguraDireita + tabela.RightPadding;
-                        }
-                    }
-                }
+                //            p.Range.ParagraphFormat.RightIndent -= larguraDireita + tabela.RightPadding;
+                //        }
+                //    }
+                //}
             }
-            // UMA TELA DE DESENHO NO PARÁGRAFO ANTERIOR
-            if (previousParagraph.Range.ShapeRange.Count == 1)
+            // UMA TELA DE DESENHO NO PARÁGRAFO ANTERIOR (SEM TABELAS)
+            if (previousParagraph.Range.ShapeRange.Count == 1 && !previousParagraph.Range.Information[WdInformation.wdWithInTable] && !p.Range.Information[WdInformation.wdWithInTable])
             {
                 if (previousParagraph.Range.ShapeRange.Type == MsoShapeType.msoCanvas)
                 {
                     // Obtém o recuo da tela de desenho
-                    float Tela_LeftPosition = previousParagraph.Range.ShapeRange.Anchor.Information[WdInformation.wdHorizontalPositionRelativeToTextBoundary];
-                    Tela_LeftPosition = previousParagraph.Range.ShapeRange.Anchor.Information[WdInformation.wdHorizontalPositionRelativeToPage];
-                    Tela_LeftPosition = previousParagraph.Range.ShapeRange.Anchor.Information[WdInformation.wdHorizontalPositionRelativeToPage];
+                    float Tela_LeftPosition = previousParagraph.Range.ShapeRange.Anchor.Information[WdInformation.wdHorizontalPositionRelativeToPage];
+                    //Tela_LeftPosition = previousParagraph.Range.ShapeRange.Anchor.Information[WdInformation.wdHorizontalPositionRelativeToPage];
+                    //Tela_LeftPosition = previousParagraph.Range.ShapeRange.Anchor.Information[WdInformation.wdHorizontalPositionRelativeToPage];
 
                     if (previousParagraph.Range.ShapeRange.Line.Style == MsoLineStyle.msoLineStyleMixed)
                     {
@@ -302,7 +306,7 @@ namespace PeriTAB
                         }
 
                         p.Range.ParagraphFormat.LeftIndent = Tela_LeftPosition + minLeftPosition - LeftMargin;
-                        p.Range.ParagraphFormat.RightIndent = PageWidth - Tela_LeftPosition - maxRightPosition - RightMargin ;
+                        p.Range.ParagraphFormat.RightIndent = PageWidth - Tela_LeftPosition - maxRightPosition - RightMargin;
                     }
                     else
                     {
@@ -313,7 +317,82 @@ namespace PeriTAB
                     }
                 }
             }
-            // UMA TABELA NO PARÁGRAFO ANTERIOR
+            //PARÁGRAFO DA LEGENDA E DA(S) FIGURA(S) COM TABELA
+            if (previousParagraph.Range.Information[WdInformation.wdWithInTable] && p.Range.Information[WdInformation.wdWithInTable])
+            {
+                Paragraph _previousParagraph = previousParagraph;
+                while (_previousParagraph.Range.Cells.Count == 0)
+                {
+                    _previousParagraph = _previousParagraph.Previous();
+                }
+
+                Table Table1 = _previousParagraph.Range.Tables[1];
+                Table Table2 = p.Range.Tables[1];
+                Table1.ID = "tabela 1";
+                if (Table2.ID == "tabela 1")
+                {
+                    Table tabela = Table1;
+                    //Cell Cell1 = _previousParagraph.Range.Cells[1];
+                    //Cell Cell2 = p.Range.Cells[1];
+                    //Cell1.ID = "celula 1";
+                    Cell celula = _previousParagraph.Range.Cells[1];
+                    // Legenda e Figura(s) na mesma célula
+                    //if (Cell2.ID == "celula 1")
+                    //{
+                    bool encontrou_imagem = false;
+                        foreach (InlineShape Imagem in celula.Range.InlineShapes)
+                        {
+                            // ERRO NO CALCULO DA INFORMATION. NAO SEI POR QUE, MAS QUANDO CALCULA PELA SEGUNDA E/OU TERCEIRA VEZ, FUNCIONA. - AINDA ASSIM HÁ UM ERRO INTERMITENTE QUE NÃO CONSEGUI SOLUCIONAR
+                            float LeftPosition = Imagem.Range.get_Information(WdInformation.wdHorizontalPositionRelativeToPage);
+                            LeftPosition = Imagem.Range.get_Information(WdInformation.wdHorizontalPositionRelativeToPage);
+                            LeftPosition = Imagem.Range.get_Information(WdInformation.wdHorizontalPositionRelativeToPage);
+                            float RightPosition = LeftPosition + Imagem.Width;
+
+                            minLeftPosition = Math.Min(minLeftPosition, LeftPosition);
+                            maxRightPosition = Math.Max(maxRightPosition, RightPosition);
+                            encontrou_imagem = true;
+                        }
+                        if (encontrou_imagem)
+                        {
+                            p.Range.ParagraphFormat.LeftIndent = minLeftPosition - LeftMargin;
+                            p.Range.ParagraphFormat.RightIndent = PageWidth - maxRightPosition - RightMargin;
+
+                            float larguraEsquerda = 0;
+                            for (int n = 1; n < celula.ColumnIndex; n++)
+                            {
+                                larguraEsquerda += tabela.Cell(celula.RowIndex, n).Width;
+                            }
+                            p.Range.ParagraphFormat.LeftIndent -= larguraEsquerda + tabela.LeftPadding;
+
+                            float larguraDireita = 0;
+                            for (int n = celula.ColumnIndex + 1; n <= tabela.Rows[1].Cells.Count; n++)
+                            {
+                                larguraDireita += tabela.Cell(celula.RowIndex, n).Width;
+                            }
+
+                            p.Range.ParagraphFormat.RightIndent -= larguraDireita + tabela.RightPadding;
+                        }
+                    //}
+                    //// Legenda e Figura(s) em células diferentes
+                    //else
+                    //{
+                    //    foreach (InlineShape Imagem in Cell1.Range.InlineShapes)
+                    //    {
+                    //        // ERRO NO CALCULO DA INFORMATION. NAO SEI POR QUE, MAS QUANDO CALCULA PELA SEGUNDA E/OU TERCEIRA VEZ, FUNCIONA. - AINDA ASSIM HÁ UM ERRO INTERMITENTE QUE NÃO CONSEGUI SOLUCIONAR
+                    //        float LeftPosition = Imagem.Range.get_Information(WdInformation.wdHorizontalPositionRelativeToPage);
+                    //        LeftPosition = Imagem.Range.get_Information(WdInformation.wdHorizontalPositionRelativeToPage);
+                    //        LeftPosition = Imagem.Range.get_Information(WdInformation.wdHorizontalPositionRelativeToPage);
+                    //        float RightPosition = LeftPosition + Imagem.Width;
+
+                    //        minLeftPosition = Math.Min(minLeftPosition, LeftPosition);
+                    //        maxRightPosition = Math.Max(maxRightPosition, RightPosition);
+                    //    }
+                    //    p.Range.ParagraphFormat.LeftIndent =  minLeftPosition - LeftMargin;
+                    //    p.Range.ParagraphFormat.RightIndent = PageWidth - maxRightPosition - RightMargin;
+                    //}
+                }
+            }
+            // PARÁGRAFO DA LEGENDA SEM TABELA E PARÁGRAFO DA(S) FIGURA(S) COM TABELA
             if (!p.Range.Information[WdInformation.wdWithInTable] && previousParagraph.Range.Information[WdInformation.wdWithInTable])
             {
                 Table tabela = previousParagraph.Range.Tables[1];
@@ -326,39 +405,48 @@ namespace PeriTAB
                     {
                         foreach (InlineShape Imagem in Cell.Range.InlineShapes)
                         {
-                            float LeftPosition = Imagem.Range.get_Information(WdInformation.wdHorizontalPositionRelativeToPage) + Imagem.Range.get_Information(WdInformation.wdHorizontalPositionRelativeToTextBoundary);
-                            float RightPosition = LeftPosition + Imagem.Width;
+                            float PageLeftPosition = Imagem.Range.get_Information(WdInformation.wdHorizontalPositionRelativeToPage);
+                            float TextLeftPosition = Imagem.Range.get_Information(WdInformation.wdHorizontalPositionRelativeToTextBoundary);
+                            float LeftPosition = PageLeftPosition + TextLeftPosition;
+                            float RightPosition = 0;
+
+                            // O Word retorna posições diferentes para InlineShape em tabela: com uma única
+                            // figura centralizada, é necessário considerar o deslocamento relativo ao texto;
+                            // com várias figuras, a posição relativa à página já contém esse deslocamento.
+                            // Esse IF corrige esse problema.
+                            if (Cell.Range.InlineShapes.Count == 1) RightPosition = LeftPosition + Imagem.Width;
+                            else RightPosition = PageLeftPosition + Imagem.Width;
 
                             minLeftPosition = Math.Min(minLeftPosition, LeftPosition);
                             maxRightPosition = Math.Max(maxRightPosition, RightPosition);
                         }
                     }
+
                     p.Range.ParagraphFormat.LeftIndent = minLeftPosition - LeftMargin;
                     p.Range.ParagraphFormat.RightIndent = PageWidth - maxRightPosition - RightMargin;
                 }
                 // tabela com borda
                 else
                 {
-                        float TextLeftPosition = tabela.Range.get_Information(WdInformation.wdHorizontalPositionRelativeToTextBoundary);
-                        float PageLeftPosition = tabela.Range.get_Information(WdInformation.wdHorizontalPositionRelativeToPage);
-                        PageLeftPosition = tabela.Range.get_Information(WdInformation.wdHorizontalPositionRelativeToPage);
+                    float PageLeftPosition = tabela.Range.get_Information(WdInformation.wdHorizontalPositionRelativeToPage);
+                    float TextLeftPosition = tabela.Range.get_Information(WdInformation.wdHorizontalPositionRelativeToTextBoundary);
 
-                        float maxTabela_Width = 0;
-                        for (int i = 1; i <= Math.Min(10, tabela.Rows.Count); i++)
+                    float maxTabela_Width = 0;
+                    for (int i = 1; i <= Math.Min(10, tabela.Rows.Count); i++)
+                    {
+                        Row linha = tabela.Rows[i];
+
+                        float larguraLinha = 0;
+                        foreach (Cell celula in linha.Cells)
                         {
-                            Row linha = tabela.Rows[i];
-
-                            float larguraLinha = 0;
-                            foreach (Cell celula in linha.Cells)
-                            {
-                                larguraLinha += celula.Width;
-                            }
-
-                            maxTabela_Width = Math.Max(maxTabela_Width, larguraLinha);
+                            larguraLinha += celula.Width;
                         }
 
-                        p.Range.ParagraphFormat.LeftIndent = PageLeftPosition - LeftMargin - tabela.LeftPadding - TextLeftPosition;
-                        p.Range.ParagraphFormat.RightIndent = PageWidth - PageLeftPosition - maxTabela_Width - RightMargin + tabela.LeftPadding + TextLeftPosition;
+                        maxTabela_Width = Math.Max(maxTabela_Width, larguraLinha);
+                    }
+
+                    p.Range.ParagraphFormat.LeftIndent = PageLeftPosition - LeftMargin - tabela.LeftPadding - TextLeftPosition;
+                    p.Range.ParagraphFormat.RightIndent = PageWidth - PageLeftPosition - maxTabela_Width - RightMargin + tabela.LeftPadding + TextLeftPosition;
                 }
             }
         }
@@ -379,7 +467,6 @@ namespace PeriTAB
                 }
             }
         }
-        //private void Alinha_Legenda_de_Tabela(Paragraph p)
         private async Task Alinha_Legenda_de_Tabela(Paragraph p)
         {
             PageSetup sectionPageSetup = p.Range.Sections[1].PageSetup;
@@ -390,6 +477,8 @@ namespace PeriTAB
             float RightMargin = sectionPageSetup.RightMargin;
             float PageWidth = sectionPageSetup.PageWidth;
 
+            await Forca_Recalculo_Layout_Word();
+
             // UMA FIGURA NO PARÁGRAFO POSTERIOR
             if (nextParagraph.Range.InlineShapes.Count == 1)
             {
@@ -397,7 +486,7 @@ namespace PeriTAB
 
                 // ERRO NO CALCULO DA INFORMATION. NAO SEI POR QUE, MAS QUANDO CALCULA PELA SEGUNDA VEZ, FUNCIONA. - AINDA ASSIM HÁ UM ERRO INTERMITENTE QUE NÃO CONSEGUI SOLUCIONAR (adicionei um terceiro calculo de information para tentar solucionar o problema intermitente)
                 // Teste: tirar coisas repetidas e colcoar a funcao Forca_Recalculo_Layout_Word
-                await Forca_Recalculo_Layout_Word();
+                //await Forca_Recalculo_Layout_Word();
                 float LeftPosition = Imagem.Range.get_Information(WdInformation.wdHorizontalPositionRelativeToTextBoundary);
                 //LeftPosition = Imagem.Range.get_Information(WdInformation.wdHorizontalPositionRelativeToPage);
                 //LeftPosition = Imagem.Range.get_Information(WdInformation.wdHorizontalPositionRelativeToPage);
@@ -410,7 +499,7 @@ namespace PeriTAB
             if (nextParagraph.Range.Tables.Count == 1)
             {
                 Table tabela = nextParagraph.Range.Tables[1];
-                await Forca_Recalculo_Layout_Word();
+                //await Forca_Recalculo_Layout_Word();
                 float TextLeftPosition = tabela.Range.get_Information(WdInformation.wdHorizontalPositionRelativeToTextBoundary);
                 float PageLeftPosition = tabela.Range.get_Information(WdInformation.wdHorizontalPositionRelativeToPage);
                 //PageLeftPosition = tabela.Range.get_Information(WdInformation.wdHorizontalPositionRelativeToPage);
@@ -527,6 +616,7 @@ namespace PeriTAB
             }
             Application.OrganizerCopy(Ribbon.Variables.Caminho_template, ActiveDocument_FullName, "Legenda", WdOrganizerObject.wdOrganizerObjectStyles);
             Application.OrganizerCopy(Ribbon.Variables.Caminho_template, ActiveDocument_FullName, "Texto de nota de rodapé", WdOrganizerObject.wdOrganizerObjectStyles);
+            Application.OrganizerCopy(Ribbon.Variables.Caminho_template, ActiveDocument_FullName, "Rodapé", WdOrganizerObject.wdOrganizerObjectStyles);
             List<string> listaEstilos = Dicionario_Estilo_e_Botao.Keys.ToList();
             foreach (string estilo in listaEstilos)
             {
@@ -572,6 +662,35 @@ namespace PeriTAB
                     p.Range.Characters[i].Bold = 1;
                 }
             }
+        }
+
+        private bool EstaDentroDeTabela(Range range)
+        {
+            // 1º tentativa: Tables.Count
+            try
+            {
+                if (range.Tables.Count > 0)
+                    return true;
+            }
+            catch (COMException) { }
+
+            // 2º tentativa: Cells.Count
+            try
+            {
+                if (range.Cells.Count > 0)
+                    return true;
+            }
+            catch (COMException) { }
+
+            // 3º tentativa: Information(wdWithInTable)
+            try
+            {
+                if ((bool)range.get_Information(WdInformation.wdWithInTable))
+                    return true;
+            }
+            catch (COMException) { }
+
+            return false;
         }
 
         //public async void Atualiza_Destaque_Botoes(Selection Selection, CancellationToken CancellationToken = default)

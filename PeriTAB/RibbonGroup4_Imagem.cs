@@ -280,7 +280,7 @@ namespace PeriTAB
                 foreach (InlineShape ishape in Selection.InlineShapes)
                 {
                     progress?.Report((int)((i * 10) / Selection.InlineShapes.Count));
-                    if (ishape.Type == WdInlineShapeType.wdInlineShapeLinkedPicture | ishape.Type == WdInlineShapeType.wdInlineShapePicture)
+                    if (ishape.Type == WdInlineShapeType.wdInlineShapeLinkedPicture | ishape.Type == WdInlineShapeType.wdInlineShapePicture| ishape.Type == (WdInlineShapeType)17) // (WdInlineShapeType)17 = wdInlineShapeGraphic (arquivo de oriem .svg)
                     {
                         InlineShape imagem = ishape;
                         imagem.LockAspectRatio = MsoTriState.msoTrue;
@@ -443,7 +443,7 @@ namespace PeriTAB
                     }
                 }
                 return Task.CompletedTask;
-            }, barra_de_progresso: true, desabilitar_ScreenUpdating: true, aviso_aguardar: true);
+            }, barra_de_progresso: true, desabilitar_ScreenUpdating: true, aviso_aguardar: false);
         }
         void Redimenionar_imagens_por_busca_binaria(List<InlineShape> imagens, bool fit_to_page)
         {
@@ -632,7 +632,7 @@ namespace PeriTAB
                     }
                 }
                 return Task.CompletedTask;
-            });
+            }, desabilitar_ScreenUpdating: true);
         }
 
         private async void Button_remove_borda_Click(object sender, RibbonControlEventArgs e)

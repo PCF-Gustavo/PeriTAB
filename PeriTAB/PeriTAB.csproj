@@ -368,6 +368,7 @@
     <None Include="Resources\load-icon-png-7969.png" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="Resources\peca.png" />
     <Content Include="Resources\peritab-readme.png" />
   </ItemGroup>
   <PropertyGroup>
