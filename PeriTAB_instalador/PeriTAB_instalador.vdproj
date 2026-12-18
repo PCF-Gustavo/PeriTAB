@@ -88,67 +88,37 @@
         "Entry"
         {
         "MsmKey" = "8:_EC9B31CDE9361F61344A2E859B475580"
-        "OwnerKey" = "8:_09085CA785F46D9C96392B9A217A20B4"
+        "OwnerKey" = "8:_B98318CAF4EB4EFB82E954877381BBB1"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
         "MsmKey" = "8:_EC9B31CDE9361F61344A2E859B475580"
-        "OwnerKey" = "8:_B98318CAF4EB4EFB82E954877381BBB1"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_ECC24ADAF8B3B3FC417E58D7CE838CD4"
-        "OwnerKey" = "8:_B98318CAF4EB4EFB82E954877381BBB1"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_ECC24ADAF8B3B3FC417E58D7CE838CD4"
-        "OwnerKey" = "8:_6B78ABE3F6A6F458B4B86BBBC3ACF562"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_UNDEFINED"
-        "OwnerKey" = "8:_B98318CAF4EB4EFB82E954877381BBB1"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_UNDEFINED"
-        "OwnerKey" = "8:_6B78ABE3F6A6F458B4B86BBBC3ACF562"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_UNDEFINED"
-        "OwnerKey" = "8:_ECC24ADAF8B3B3FC417E58D7CE838CD4"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_UNDEFINED"
         "OwnerKey" = "8:_09085CA785F46D9C96392B9A217A20B4"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
-        "MsmKey" = "8:_UNDEFINED"
-        "OwnerKey" = "8:_9726B772CA9DCDDF53C191A3FAAF0B01"
+        "MsmKey" = "8:_ECC24ADAF8B3B3FC417E58D7CE838CD4"
+        "OwnerKey" = "8:_B98318CAF4EB4EFB82E954877381BBB1"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_ECC24ADAF8B3B3FC417E58D7CE838CD4"
+        "OwnerKey" = "8:_6B78ABE3F6A6F458B4B86BBBC3ACF562"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
         "MsmKey" = "8:_UNDEFINED"
-        "OwnerKey" = "8:_A642AFDE2146F93759C2846E9BECF306"
+        "OwnerKey" = "8:_B98318CAF4EB4EFB82E954877381BBB1"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
         "MsmKey" = "8:_UNDEFINED"
-        "OwnerKey" = "8:_0C5F0E7E9DB3E075FC92568072A921D2"
+        "OwnerKey" = "8:_EC9B31CDE9361F61344A2E859B475580"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -160,7 +130,37 @@
         "Entry"
         {
         "MsmKey" = "8:_UNDEFINED"
-        "OwnerKey" = "8:_EC9B31CDE9361F61344A2E859B475580"
+        "OwnerKey" = "8:_0C5F0E7E9DB3E075FC92568072A921D2"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_A642AFDE2146F93759C2846E9BECF306"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_9726B772CA9DCDDF53C191A3FAAF0B01"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_09085CA785F46D9C96392B9A217A20B4"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_ECC24ADAF8B3B3FC417E58D7CE838CD4"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_6B78ABE3F6A6F458B4B86BBBC3ACF562"
         "MsmSig" = "8:_UNDEFINED"
         }
     }
@@ -208,7 +208,7 @@
         "DisplayName" = "8:Release"
         "IsDebugOnly" = "11:FALSE"
         "IsReleaseOnly" = "11:TRUE"
-        "OutputFilename" = "8:Release\\PeriTAB_v1.2.6_instalador.msi"
+        "OutputFilename" = "8:Release\\PeriTAB_v1.2.7_instalador.msi"
         "PackageFilesAs" = "3:2"
         "PackageFileSize" = "3:-2147483648"
         "CabType" = "3:1"
@@ -270,11 +270,6 @@
             "AssemblyAsmDisplayName" = "8:Microsoft.Office.Tools.Word, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
                 "ScatterAssemblies"
                 {
-                    "_09085CA785F46D9C96392B9A217A20B4"
-                    {
-                    "Name" = "8:Microsoft.Office.Tools.Word.dll"
-                    "Attributes" = "3:512"
-                    }
                 }
             "SourcePath" = "8:Microsoft.Office.Tools.Word.dll"
             "TargetName" = "8:"
@@ -301,11 +296,6 @@
             "AssemblyAsmDisplayName" = "8:Microsoft.Office.Tools.Common.v4.0.Utilities, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
                 "ScatterAssemblies"
                 {
-                    "_0C5F0E7E9DB3E075FC92568072A921D2"
-                    {
-                    "Name" = "8:Microsoft.Office.Tools.Common.v4.0.Utilities.dll"
-                    "Attributes" = "3:512"
-                    }
                 }
             "SourcePath" = "8:Microsoft.Office.Tools.Common.v4.0.Utilities.dll"
             "TargetName" = "8:"
@@ -332,11 +322,6 @@
             "AssemblyAsmDisplayName" = "8:itextsharp, Version=5.5.13.4, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL"
                 "ScatterAssemblies"
                 {
-                    "_6B78ABE3F6A6F458B4B86BBBC3ACF562"
-                    {
-                    "Name" = "8:itextsharp.dll"
-                    "Attributes" = "3:512"
-                    }
                 }
             "SourcePath" = "8:itextsharp.dll"
             "TargetName" = "8:"
@@ -403,11 +388,6 @@
             "AssemblyAsmDisplayName" = "8:Microsoft.Office.Tools.v4.0.Framework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
                 "ScatterAssemblies"
                 {
-                    "_9726B772CA9DCDDF53C191A3FAAF0B01"
-                    {
-                    "Name" = "8:Microsoft.Office.Tools.v4.0.Framework.dll"
-                    "Attributes" = "3:512"
-                    }
                 }
             "SourcePath" = "8:Microsoft.Office.Tools.v4.0.Framework.dll"
             "TargetName" = "8:"
@@ -434,11 +414,6 @@
             "AssemblyAsmDisplayName" = "8:Microsoft.VisualStudio.Tools.Applications.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
                 "ScatterAssemblies"
                 {
-                    "_A642AFDE2146F93759C2846E9BECF306"
-                    {
-                    "Name" = "8:Microsoft.VisualStudio.Tools.Applications.Runtime.dll"
-                    "Attributes" = "3:512"
-                    }
                 }
             "SourcePath" = "8:Microsoft.VisualStudio.Tools.Applications.Runtime.dll"
             "TargetName" = "8:"
@@ -465,11 +440,6 @@
             "AssemblyAsmDisplayName" = "8:Microsoft.Office.Tools.Common, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
                 "ScatterAssemblies"
                 {
-                    "_D8FCDE0C5163FE5C1629B7DDECF01506"
-                    {
-                    "Name" = "8:Microsoft.Office.Tools.Common.dll"
-                    "Attributes" = "3:512"
-                    }
                 }
             "SourcePath" = "8:Microsoft.Office.Tools.Common.dll"
             "TargetName" = "8:"
@@ -496,11 +466,6 @@
             "AssemblyAsmDisplayName" = "8:Microsoft.Office.Tools, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
                 "ScatterAssemblies"
                 {
-                    "_EC9B31CDE9361F61344A2E859B475580"
-                    {
-                    "Name" = "8:Microsoft.Office.Tools.dll"
-                    "Attributes" = "3:512"
-                    }
                 }
             "SourcePath" = "8:Microsoft.Office.Tools.dll"
             "TargetName" = "8:"
@@ -527,11 +492,6 @@
             "AssemblyAsmDisplayName" = "8:BouncyCastle.Cryptography, Version=2.0.0.0, Culture=neutral, PublicKeyToken=072edcf4a5328938, processorArchitecture=MSIL"
                 "ScatterAssemblies"
                 {
-                    "_ECC24ADAF8B3B3FC417E58D7CE838CD4"
-                    {
-                    "Name" = "8:BouncyCastle.Cryptography.dll"
-                    "Attributes" = "3:512"
-                    }
                 }
             "SourcePath" = "8:BouncyCastle.Cryptography.dll"
             "TargetName" = "8:"
@@ -585,15 +545,15 @@
         {
         "Name" = "8:Microsoft Visual Studio"
         "ProductName" = "8:PeriTAB"
-        "ProductCode" = "8:{B25E74F6-B227-4A73-912D-70DEDC7BFA7A}"
-        "PackageCode" = "8:{914C7D94-B5AD-4BD7-887C-4EC0B81358F9}"
+        "ProductCode" = "8:{3CC1F1EB-C54B-44C5-B119-60E696EF6847}"
+        "PackageCode" = "8:{CF836023-893D-4453-BAD1-DDB94CFF309A}"
         "UpgradeCode" = "8:{0D615F56-2E6C-4E39-8FD7-6CC9E2A4B6F1}"
         "AspNetVersion" = "8:2.0.50727.0"
         "RestartWWWService" = "11:FALSE"
         "RemovePreviousVersions" = "11:TRUE"
         "DetectNewerInstalledVersion" = "11:TRUE"
         "InstallAllUsers" = "11:FALSE"
-        "ProductVersion" = "8:1.2.6"
+        "ProductVersion" = "8:1.2.7"
         "Manufacturer" = "8:PCF Gustavo"
         "ARPHELPTELEPHONE" = "8:"
         "ARPHELPLINK" = "8:"
@@ -1181,7 +1141,7 @@
         {
             "{5259A561-127C-4D43-A0A1-72F10C7B3BF8}:_B98318CAF4EB4EFB82E954877381BBB1"
             {
-            "SourcePath" = "8:..\\PeriTAB\\obj\\Release\\PeriTAB.dll"
+            "SourcePath" = "8:"
             "TargetName" = "8:"
             "Tag" = "8:"
             "Folder" = "8:_D3E6F9CB10DF4324A20095DD1E446A15"

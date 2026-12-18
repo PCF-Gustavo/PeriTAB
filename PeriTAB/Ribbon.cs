@@ -23,7 +23,7 @@ namespace PeriTAB
     public partial class Ribbon
     {
         const string Nome_do_app = "PeriTAB";
-        const string PeriTAB_Version = "1.2.6";
+        const string PeriTAB_Version = "1.2.7";
         const string Arquivo_PeriTAB_Template = "PeriTAB_Template_tmp.dotm";
         const string Arquivo_preferencias = "preferences.xml";
         const string Arquivo_lista_de_arquivos_para_excluir = "arquivos_para_excluir.txt";
